@@ -1,7 +1,8 @@
 # Nova — MEAN stack e-commerce store
 
-A full-stack store built from the "MEAN Stack E-Commerce Project" tutorial series (13 parts), rebuilt on
-current versions of the stack instead of the versions the videos pin.
+A complete e-commerce store: a customer storefront with a searchable catalogue, wishlist, cart and
+cash-on-delivery checkout, and an admin dashboard for products, categories, brands and orders. Built on
+the MEAN stack (Angular, Express, MongoDB) and deployed on Vercel.
 
 **Live:** https://nova-store-five-blond.vercel.app · **API:** https://nova-api-ahmed-zakaria2.vercel.app/api/health
 
@@ -173,10 +174,10 @@ GET   /api/admin/order
 PATCH /api/admin/order/:id               { status }
 ```
 
-## What changed from the tutorial
+## Implementation notes
 
-The tutorial is a good walkthrough, but its code is written for Angular 18 / Express 4 and a local
-`mongod`. This version keeps the same features and changes the parts that no longer fit the stack:
+This build targets current versions of the stack, so several things are done differently from the
+Angular 18 / Express 4 patterns that most MEAN examples still show:
 
 - Angular: standalone components only (no `standalone: true` flag), signals instead of manual
   subscriptions in the template, `@if` / `@for` instead of `*ngIf` / `*ngFor`, `input()` / `input.required()`
@@ -189,7 +190,7 @@ The tutorial is a good walkthrough, but its code is written for Angular 18 / Exp
   a single error handler maps validation and duplicate-key errors to sensible status codes.
 - Mongoose 9: schema validation on writes, unique indexes on email and on cart/wishlist pairs, and the
   cached-connection pattern so the API runs on a serverless host.
-- Security: the JWT secret comes from the environment (the tutorial hardcodes it), passwords are hashed
+- Security: the JWT secret comes from the environment and never from source, passwords are hashed
   with bcrypt, the password field is stripped from every user response, admin routes check the token's
   admin claim.
 - Orders: items store a snapshot of the product at purchase time (name, price, image), and the total is
