@@ -1,0 +1,12 @@
+{
+  "name": "nova-mean-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Angular 22 + Express 5 + MongoDB e-commerce store",
+  "scripts": {
+    "test": "npm --prefix backend test && npm --prefix web-app test",
+    "test:api": "npm --prefix backend test",
+    "test:web": "npm --prefix web-app test",
+    "install:all": "npm --prefix backend install && npm --prefix web-app install"
+  }
+}

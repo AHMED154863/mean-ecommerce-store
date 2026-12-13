@@ -24,7 +24,7 @@
       >New arrivals</a
     >
 
-    <form class="ml-auto w-full max-w-xs" (submit)="$event.preventDefault(); search()">
+    <form class="ml-auto hidden w-full max-w-xs sm:block" (submit)="$event.preventDefault(); search()">
       <label class="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 focus-within:border-slate-400">
         <mat-icon class="!h-5 !w-5 !text-[20px] text-slate-400">search</mat-icon>
         <input
@@ -82,7 +82,7 @@
         <button mat-menu-item (click)="logout()">Sign out</button>
       </mat-menu>
     } @else {
-      <a routerLink="/login" class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Sign in</a>
+      <a routerLink="/login" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Sign in</a>
       <a
         routerLink="/register"
         class="hidden rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 sm:block"
