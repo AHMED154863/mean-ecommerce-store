@@ -1,0 +1,77 @@
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Products</h1>
+    <p class="text-sm text-slate-500">Everything on sale in the store.</p>
+  </div>
+  <a mat-flat-button routerLink="/admin/products/new" class="!rounded-full">
+    <mat-icon class="mr-1">add</mat-icon>
+    New product
+  </a>
+</div>
+
+<mat-form-field appearance="outline" subscriptSizing="dynamic" class="mt-6 w-full max-w-xs">
+  <mat-label>Filter</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Search products" />
+</mat-form-field>
+
+<div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+  <table mat-table [dataSource]="dataSource" matSort class="w-full">
+    <ng-container matColumnDef="product">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-xs uppercase tracking-wide text-slate-400">Product</th>
+      <td mat-cell *matCellDef="let product">
+        <div class="flex items-center gap-3 py-1">
+          @if (product.images[0]) {
+            <img [src]="product.images[0]" [alt]="product.name" class="h-10 w-10 rounded-lg object-cover" />
+          }
+          <div class="min-w-0">
+            <p class="truncate font-medium text-slate-900">{{ product.name }}</p>
+            <p class="truncate text-xs text-slate-500">{{ product.shortDescription }}</p>
+          </div>
+        </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="price">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-xs uppercase tracking-wide text-slate-400">Price</th>
+      <td mat-cell *matCellDef="let product" class="text-slate-700">${{ product.price }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="discount">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-xs uppercase tracking-wide text-slate-400">Discount</th>
+      <td mat-cell *matCellDef="let product" class="text-slate-700">{{ product.discount }}%</td>
+    </ng-container>
+
+    <ng-container matColumnDef="flags">
+      <th mat-header-cell *matHeaderCellDef class="text-xs uppercase tracking-wide text-slate-400">Tags</th>
+      <td mat-cell *matCellDef="let product">
+        <div class="flex gap-1">
+          @if (product.isFeatured) {
+            <span class="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">Featured</span>
+          }
+          @if (product.newProduct) {
+            <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">New</span>
+          }
+        </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef class="text-right text-xs uppercase tracking-wide text-slate-400">Actions</th>
+      <td mat-cell *matCellDef="let product" class="whitespace-nowrap text-right">
+        <a mat-button [routerLink]="['/admin/products', product._id]">Edit</a>
+        <button mat-button color="warn" (click)="confirmDelete(product)">Delete</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell px-4 py-8 text-center text-sm text-slate-500" [attr.colspan]="columns.length">
+        @if (loading()) { Loading... } @else { No products found. }
+      </td>
+    </tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+</div>

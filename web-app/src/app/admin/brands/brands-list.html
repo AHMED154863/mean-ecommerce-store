@@ -1,0 +1,41 @@
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Brands</h1>
+    <p class="text-sm text-slate-500">Who makes the products.</p>
+  </div>
+  <a mat-flat-button routerLink="/admin/brands/new" class="!rounded-full">
+    <mat-icon class="mr-1">add</mat-icon>
+    New brand
+  </a>
+</div>
+
+<mat-form-field appearance="outline" subscriptSizing="dynamic" class="mt-6 w-full max-w-xs">
+  <mat-label>Filter</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Search brands" />
+</mat-form-field>
+
+<div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+  <table mat-table [dataSource]="dataSource" matSort class="w-full">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-xs uppercase tracking-wide text-slate-400">Name</th>
+      <td mat-cell *matCellDef="let brand" class="font-medium text-slate-900">{{ brand.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef class="text-right text-xs uppercase tracking-wide text-slate-400">Actions</th>
+      <td mat-cell *matCellDef="let brand" class="text-right">
+        <a mat-button [routerLink]="['/admin/brands', brand._id]">Edit</a>
+        <button mat-button color="warn" (click)="confirmDelete(brand)">Delete</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell px-4 py-8 text-center text-sm text-slate-500" [attr.colspan]="columns.length">
+        @if (loading()) { Loading... } @else { No brands yet. }
+      </td>
+    </tr>
+  </table>
+</div>

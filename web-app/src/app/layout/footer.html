@@ -1,0 +1,39 @@
+<footer class="mt-16 border-t border-slate-200 bg-white">
+  <div class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="text-lg font-semibold tracking-[0.3em] text-slate-900">NOVA</p>
+      <p class="mt-3 max-w-xs text-sm text-slate-500">
+        A demo storefront built with Angular, Express and MongoDB. Browse, add to cart and place a
+        cash-on-delivery order.
+      </p>
+    </div>
+    <div>
+      <p class="text-sm font-semibold text-slate-900">Shop</p>
+      <ul class="mt-3 space-y-2 text-sm text-slate-500">
+        <li><a routerLink="/products" class="hover:text-slate-900">All products</a></li>
+        <li><a routerLink="/products" [queryParams]="{ sortBy: 'createdAt', sortOrder: 'desc' }" class="hover:text-slate-900">New arrivals</a></li>
+        <li><a routerLink="/wishlist" class="hover:text-slate-900">Wishlist</a></li>
+        <li><a routerLink="/cart" class="hover:text-slate-900">Cart</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-sm font-semibold text-slate-900">Account</p>
+      <ul class="mt-3 space-y-2 text-sm text-slate-500">
+        <li><a routerLink="/profile" class="hover:text-slate-900">Profile</a></li>
+        <li><a routerLink="/orders" class="hover:text-slate-900">Orders</a></li>
+        <li><a routerLink="/login" class="hover:text-slate-900">Sign in</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-sm font-semibold text-slate-900">Built with</p>
+      <ul class="mt-3 space-y-2 text-sm text-slate-500">
+        <li>Angular 22 (zoneless, signals)</li>
+        <li>Express 5 + MongoDB</li>
+        <li>Angular Material 22</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-100 py-4 text-center text-xs text-slate-400">
+    © {{ year }} Nova. A portfolio demo project, not a real shop.
+  </div>
+</footer>

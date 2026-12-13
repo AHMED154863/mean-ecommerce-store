@@ -1,0 +1,118 @@
+<section class="border-b border-slate-200 bg-gradient-to-br from-[#f3efe9] via-white to-[#eef2f7]">
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:py-20">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">New season</p>
+      <h1 class="mt-4 text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl">
+        Everyday essentials,<br />chosen well.
+      </h1>
+      <p class="mt-4 max-w-md text-base text-slate-600">
+        Audio, footwear and everyday carry picked for how they hold up, not how they look in a
+        catalogue. Cash on delivery, everywhere in Egypt.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a mat-flat-button routerLink="/products" class="!h-11 !rounded-full !px-6">Shop all products</a>
+        <a mat-stroked-button routerLink="/products" [queryParams]="{ sortBy: 'createdAt', sortOrder: 'desc' }" class="!h-11 !rounded-full !px-6">
+          New arrivals
+        </a>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-6 text-sm text-slate-600">
+        <span class="flex items-center gap-2"><mat-icon class="!h-5 !w-5 !text-[20px] text-slate-400">local_shipping</mat-icon>Free delivery over $100</span>
+        <span class="flex items-center gap-2"><mat-icon class="!h-5 !w-5 !text-[20px] text-slate-400">payments</mat-icon>Cash on delivery</span>
+        <span class="flex items-center gap-2"><mat-icon class="!h-5 !w-5 !text-[20px] text-slate-400">autorenew</mat-icon>14-day returns</span>
+      </div>
+    </div>
+
+    <div class="relative">
+      @if (heroProduct(); as product) {
+        <a [routerLink]="['/product', product._id]" class="block">
+          <div class="overflow-hidden rounded-3xl bg-white shadow-xl">
+            <img [src]="product.images[0]" [alt]="product.name" class="h-[360px] w-full object-cover sm:h-[440px]" />
+          </div>
+        </a>
+        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl bg-white/95 p-4 shadow-lg backdrop-blur">
+          <div>
+            <p class="text-sm font-semibold text-slate-900">{{ product.name }}</p>
+            <p class="text-xs text-slate-500">Now ${{ heroPrice() }}</p>
+          </div>
+          <a mat-flat-button [routerLink]="['/product', product._id]" class="!rounded-full">View</a>
+        </div>
+        <div class="mt-4 flex justify-center gap-2">
+          @for (product of featured(); track product._id; let i = $index) {
+            <button
+              type="button"
+              class="h-1.5 rounded-full transition-all"
+              [class.w-8]="slide() === i"
+              [class.bg-slate-900]="slide() === i"
+              [class.w-3]="slide() !== i"
+              [class.bg-slate-300]="slide() !== i"
+              [attr.aria-label]="'Show ' + product.name"
+              (click)="showSlide(i)"
+            ></button>
+          }
+        </div>
+      } @else {
+        <div class="h-[360px] animate-pulse rounded-3xl bg-slate-200 sm:h-[440px]"></div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto w-full max-w-7xl px-4 py-10">
+  <div class="flex flex-wrap gap-2">
+    @for (category of categories(); track category._id) {
+      <a
+        [routerLink]="['/products']"
+        [queryParams]="{ categoryId: category._id }"
+        class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-slate-900 hover:text-slate-900"
+      >
+        {{ category.name }}
+      </a>
+    }
+  </div>
+</section>
+
+<section class="mx-auto w-full max-w-7xl px-4 pb-4">
+  <div class="mb-5 flex items-end justify-between">
+    <div>
+      <h2 class="text-xl font-semibold text-slate-900">Featured</h2>
+      <p class="text-sm text-slate-500">What people are buying this week.</p>
+    </div>
+    <a routerLink="/products" class="text-sm font-medium text-slate-700 hover:underline">View all</a>
+  </div>
+
+  @if (loading()) {
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      @for (item of [1, 2, 3, 4]; track item) {
+        <div class="h-80 animate-pulse rounded-2xl bg-slate-200"></div>
+      }
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      @for (product of featured(); track product._id) {
+        <app-product-card [product]="product" />
+      } @empty {
+        <p class="col-span-full text-sm text-slate-500">No featured products yet.</p>
+      }
+    </div>
+  }
+</section>
+
+<section class="mx-auto w-full max-w-7xl px-4 py-10">
+  <div class="mb-5 flex items-end justify-between">
+    <div>
+      <h2 class="text-xl font-semibold text-slate-900">Just landed</h2>
+      <p class="text-sm text-slate-500">The newest additions to the store.</p>
+    </div>
+    <a routerLink="/products" [queryParams]="{ sortBy: 'createdAt', sortOrder: 'desc' }" class="text-sm font-medium text-slate-700 hover:underline">
+      View all
+    </a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+    @for (product of newest(); track product._id) {
+      <app-product-card [product]="product" />
+    } @empty {
+      <p class="col-span-full text-sm text-slate-500">Nothing new right now.</p>
+    }
+  </div>
+</section>

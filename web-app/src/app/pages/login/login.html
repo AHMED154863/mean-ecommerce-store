@@ -1,0 +1,69 @@
+<div class="mx-auto grid w-full max-w-5xl items-center gap-10 px-4 py-12 lg:grid-cols-2">
+  <div class="order-2 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-700 p-8 text-white lg:order-1">
+    <p class="text-lg font-semibold tracking-[0.3em]">NOVA</p>
+    <h2 class="mt-6 text-2xl font-semibold leading-snug">Sign in to see your cart, wishlist and orders.</h2>
+    <p class="mt-3 text-sm text-slate-300">
+      The store is a demo built with Angular 22, Express 5 and MongoDB. These accounts are seeded for
+      testing:
+    </p>
+    <div class="mt-5 space-y-2 text-sm">
+      <button
+        type="button"
+        class="flex w-full items-center justify-between rounded-xl bg-white/10 px-4 py-3 text-left hover:bg-white/20"
+        (click)="fillDemo('sara@example.com', 'Customer@123')"
+      >
+        <span>
+          <span class="block font-medium">Customer</span>
+          <span class="block text-xs text-slate-300">sara@example.com · Customer&#64;123</span>
+        </span>
+        <span class="text-xs uppercase tracking-wide text-slate-300">Use</span>
+      </button>
+      <button
+        type="button"
+        class="flex w-full items-center justify-between rounded-xl bg-white/10 px-4 py-3 text-left hover:bg-white/20"
+        (click)="fillDemo('admin@nova.store', 'Admin@12345')"
+      >
+        <span>
+          <span class="block font-medium">Admin</span>
+          <span class="block text-xs text-slate-300">admin&#64;nova.store · Admin&#64;12345</span>
+        </span>
+        <span class="text-xs uppercase tracking-wide text-slate-300">Use</span>
+      </button>
+    </div>
+  </div>
+
+  <form class="order-1 lg:order-2" [formGroup]="form" (ngSubmit)="submit()">
+    <h1 class="text-2xl font-semibold text-slate-900">Sign in</h1>
+    <p class="mt-1 text-sm text-slate-500">Welcome back.</p>
+
+    @if (error()) {
+      <p class="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ error() }}</p>
+    }
+
+    <div class="mt-6 flex flex-col gap-2">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" placeholder="you@example.com" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <mat-error>Enter a valid email</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <mat-error>Password is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <button mat-flat-button type="submit" class="!mt-6 !h-11 !w-full !rounded-full" [disabled]="submitting()">
+      {{ submitting() ? 'Signing in...' : 'Sign in' }}
+    </button>
+
+    <p class="mt-4 text-center text-sm text-slate-500">
+      New here? <a routerLink="/register" class="font-medium text-slate-900 hover:underline">Create an account</a>
+    </p>
+  </form>
+</div>

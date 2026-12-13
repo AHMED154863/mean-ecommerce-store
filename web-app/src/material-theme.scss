@@ -1,0 +1,38 @@
+// Angular Material 3 theming. `mat.theme()` writes the --mat-sys-* design tokens
+// that both Material components and our own CSS read from.
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: Inter,
+      density: 0,
+    )
+  );
+
+  // The store is deliberately monochrome: buttons and focus states are near-black
+  // instead of Material's violet, so the photography carries the colour.
+  @include mat.theme-overrides(
+    (
+      primary: #18181b,
+      on-primary: #ffffff,
+      primary-container: #e4e4e7,
+      on-primary-container: #18181b,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: #fbfaf8;
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}

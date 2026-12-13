@@ -1,0 +1,45 @@
+<div class="mx-auto w-full max-w-3xl px-4 py-10">
+  <h1 class="text-2xl font-semibold text-slate-900">Your profile</h1>
+
+  @if (auth.user(); as user) {
+    <div class="mt-6 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 text-xl font-semibold text-white">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+      <div>
+        <p class="text-lg font-semibold text-slate-900">{{ user.name }}</p>
+        <p class="text-sm text-slate-500">{{ user.email }}</p>
+        @if (user.isAdmin) {
+          <span class="mt-1 inline-block rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+        }
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-3">
+      <a routerLink="/orders" class="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-900">
+        <mat-icon class="text-slate-400">receipt_long</mat-icon>
+        <p class="mt-2 text-sm font-semibold text-slate-900">My orders</p>
+        <p class="text-xs text-slate-500">Track what you have bought</p>
+      </a>
+      <a routerLink="/wishlist" class="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-900">
+        <mat-icon class="text-slate-400">favorite_border</mat-icon>
+        <p class="mt-2 text-sm font-semibold text-slate-900">Wishlist</p>
+        <p class="text-xs text-slate-500">Items you saved</p>
+      </a>
+      <a routerLink="/cart" class="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-900">
+        <mat-icon class="text-slate-400">shopping_bag</mat-icon>
+        <p class="mt-2 text-sm font-semibold text-slate-900">Cart</p>
+        <p class="text-xs text-slate-500">Finish your order</p>
+      </a>
+    </div>
+
+    @if (user.isAdmin) {
+      <a routerLink="/admin" mat-flat-button class="!mt-6 !rounded-full">
+        <mat-icon class="mr-1">dashboard</mat-icon>
+        Open admin dashboard
+      </a>
+    }
+
+    <button mat-stroked-button class="!mt-6 !rounded-full" (click)="signOut()">Sign out</button>
+  }
+</div>

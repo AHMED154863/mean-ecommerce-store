@@ -1,0 +1,69 @@
+<article class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg">
+  <a [routerLink]="['/product', product()._id]" class="relative block aspect-[4/5] overflow-hidden bg-slate-100">
+    @if (product().images[0]) {
+      <img
+        [src]="product().images[0]"
+        [alt]="product().name"
+        loading="lazy"
+        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      />
+    } @else {
+      <div class="flex h-full items-center justify-center text-slate-400">
+        <mat-icon>image</mat-icon>
+      </div>
+    }
+
+    <div class="absolute left-3 top-3 flex flex-col gap-1">
+      @if (product().discount > 0) {
+        <span class="rounded-full bg-rose-500 px-2 py-0.5 text-[11px] font-semibold text-white">
+          -{{ product().discount }}%
+        </span>
+      }
+      @if (product().newProduct) {
+        <span class="rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-semibold text-white">New</span>
+      }
+    </div>
+  </a>
+
+  <button
+    type="button"
+    class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm transition hover:text-rose-500"
+    [attr.aria-label]="saved() ? 'Remove from wishlist' : 'Save to wishlist'"
+    (click)="toggleWishlist()"
+  >
+    <mat-icon class="!h-5 !w-5 !text-[20px]" [class.text-rose-500]="saved()">
+      {{ saved() ? 'favorite' : 'favorite_border' }}
+    </mat-icon>
+  </button>
+
+  <div class="flex flex-1 flex-col p-4">
+    <a [routerLink]="['/product', product()._id]" class="text-sm font-semibold text-slate-900 hover:underline">
+      {{ product().name }}
+    </a>
+    <p class="mt-1 line-clamp-2 text-xs text-slate-500">{{ product().shortDescription }}</p>
+
+    <div class="mt-auto flex items-end justify-between gap-2 pt-3">
+      <div class="flex items-baseline gap-2">
+        <span class="text-base font-semibold text-slate-900">${{ price() }}</span>
+        @if (product().discount > 0) {
+          <span class="text-xs text-slate-400 line-through">${{ product().price }}</span>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition"
+        [class.bg-slate-900]="!inCart()"
+        [class.text-white]="!inCart()"
+        [class.hover:bg-slate-800]="!inCart()"
+        [class.bg-emerald-50]="inCart()"
+        [class.text-emerald-700]="inCart()"
+        [disabled]="cart.pending()"
+        (click)="addToCart()"
+      >
+        <mat-icon class="!h-4 !w-4 !text-[16px]">{{ inCart() ? 'check' : 'add_shopping_cart' }}</mat-icon>
+        {{ inCart() ? 'In cart' : 'Add' }}
+      </button>
+    </div>
+  </div>
+</article>

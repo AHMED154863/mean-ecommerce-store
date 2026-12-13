@@ -1,0 +1,63 @@
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Dashboard</h1>
+    <p class="text-sm text-slate-500">A quick read on the store.</p>
+  </div>
+  <a mat-flat-button routerLink="/admin/products/new" class="!rounded-full">
+    <mat-icon class="mr-1">add</mat-icon>
+    New product
+  </a>
+</div>
+
+<div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Products</p>
+    <p class="mt-2 text-3xl font-semibold text-slate-900">{{ products() }}</p>
+    <p class="text-xs text-slate-500">{{ categories() }} categories · {{ brands() }} brands</p>
+  </div>
+  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Orders</p>
+    <p class="mt-2 text-3xl font-semibold text-slate-900">{{ orders().length }}</p>
+    <p class="text-xs text-slate-500">{{ pending() }} in progress</p>
+  </div>
+  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Revenue</p>
+    <p class="mt-2 text-3xl font-semibold text-slate-900">${{ revenue() }}</p>
+    <p class="text-xs text-slate-500">Excludes orders still in progress</p>
+  </div>
+  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Manage</p>
+    <div class="mt-2 flex flex-wrap gap-2 text-xs">
+      <a routerLink="/admin/products" class="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-200">Products</a>
+      <a routerLink="/admin/categories" class="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-200">Categories</a>
+      <a routerLink="/admin/brands" class="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-200">Brands</a>
+      <a routerLink="/admin/orders" class="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-200">Orders</a>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6 rounded-2xl border border-slate-200 bg-white">
+  <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+    <h2 class="text-sm font-semibold text-slate-900">Recent orders</h2>
+    <a routerLink="/admin/orders" class="text-xs font-medium text-slate-500 hover:text-slate-900">View all</a>
+  </div>
+
+  @if (recent().length === 0) {
+    <p class="px-5 py-8 text-sm text-slate-500">No orders yet.</p>
+  } @else {
+    <div class="divide-y divide-slate-100">
+      @for (order of recent(); track order._id) {
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
+          <div>
+            <p class="font-medium text-slate-900">#{{ order._id.slice(-6).toUpperCase() }} · {{ customerName(order) }}</p>
+            <p class="text-xs text-slate-500">{{ order.date | date: 'mediumDate' }} · {{ order.items.length }} item(s)</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">{{ order.status }}</span>
+            <span class="font-semibold text-slate-900">${{ order.totalAmount }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
