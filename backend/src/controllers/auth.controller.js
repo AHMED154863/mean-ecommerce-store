@@ -10,7 +10,8 @@ function publicUser(user) {
 }
 
 function signToken(user) {
-  return jwt.sign(publicUser(user), process.env.JWT_SECRET, { expiresIn: '7d' });
+  const payload = { ...publicUser(user), tv: user.tokenVersion ?? 0 };
+  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
 }
 
 export async function register(req, res) {

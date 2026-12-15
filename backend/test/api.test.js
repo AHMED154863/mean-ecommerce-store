@@ -197,6 +197,20 @@ describe('auth', () => {
     const { status } = await api('/api/customer/cart');
     assert.equal(status, 401);
   });
+
+  it('rejects an older token once the account signs out everywhere', async () => {
+    const reg = await api('/api/register', {
+      method: 'POST',
+      body: { name: 'Stale Session', email: 'stale@test.dev', password: 'Secret123' },
+    });
+    const token = reg.body.token;
+    assert.equal((await api('/api/me', { token })).status, 200);
+
+    await User.updateOne({ email: 'stale@test.dev' }, { $inc: { tokenVersion: 1 } });
+
+    const { status } = await api('/api/me', { token });
+    assert.equal(status, 401);
+  });
 });
 
 describe('cart', () => {

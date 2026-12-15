@@ -20,14 +20,18 @@ the MEAN stack (Angular, Express, MongoDB) and deployed on Vercel.
 
 ## Try it
 
-The deployed store has sample data and two accounts. Both work on the live site and on a local seed:
+The storefront is live and open to browse. The admin dashboard is shown in the screenshots above; the
+admin account on the deployed store is not published here, and its password is not in this repo.
 
-| Role | Email | Password | What you can do |
-| --- | --- | --- | --- |
-| **Admin** | `admin@nova.store` | `Admin@12345` | Open `/admin`: dashboard, products, categories, brands and order statuses |
-| **Customer** | `sara@example.com` | `Customer@123` | Wishlist, cart, checkout with cash on delivery, order history |
+For a store you control, seed your own copy:
 
-These accounts exist only in the demo data. Change or remove them before using the project for anything real.
+```bash
+npm run seed --prefix backend
+```
+
+That creates an admin account (`admin@nova.store`) and a customer account (`sara@example.com`) with
+passwords generated for that run and printed once in the terminal. Set `SEED_ADMIN_PASSWORD` and
+`SEED_CUSTOMER_PASSWORD` to choose them yourself.
 
 ## Features
 

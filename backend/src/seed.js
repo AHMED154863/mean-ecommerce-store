@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { randomBytes } from 'node:crypto';
 import mongoose from 'mongoose';
 import { pathToFileURL } from 'node:url';
 import { connectDb, disconnectDb } from './config/db.js';
@@ -9,6 +10,10 @@ import { Product } from './models/product.js';
 import { Cart } from './models/cart.js';
 import { Wishlist } from './models/wishlist.js';
 import { Order } from './models/order.js';
+
+// Never ship a fixed demo password: take it from the environment or make one up
+// and print it once, so a seeded store never comes back with a known password.
+const randomPassword = () => randomBytes(18).toString('base64url');
 
 const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=80`;
 
@@ -136,9 +141,11 @@ export async function seed() {
     })),
   );
 
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || randomPassword();
+  const customerPassword = process.env.SEED_CUSTOMER_PASSWORD || randomPassword();
   const [adminHash, customerHash] = await Promise.all([
-    bcrypt.hash('Admin@12345', 10),
-    bcrypt.hash('Customer@123', 10),
+    bcrypt.hash(adminPassword, 10),
+    bcrypt.hash(customerPassword, 10),
   ]);
 
   const [admin, customer] = await User.create([
@@ -180,8 +187,9 @@ export async function seed() {
   ]);
 
   console.log(`Seeded: ${categories.length} categories, ${brands.length} brands, ${products.length} products, 2 orders.`);
-  console.log(`Admin login:    admin@nova.store / Admin@12345`);
-  console.log(`Customer login: sara@example.com / Customer@123`);
+  console.log(`Admin login:    admin@nova.store / ${adminPassword}`);
+  console.log(`Customer login: sara@example.com / ${customerPassword}`);
+  console.log('Those passwords are generated per seed. Set SEED_ADMIN_PASSWORD / SEED_CUSTOMER_PASSWORD to pick your own.');
   console.log(`Admin id: ${admin._id}`);
 }
 

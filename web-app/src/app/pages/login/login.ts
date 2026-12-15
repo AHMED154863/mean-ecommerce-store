@@ -49,8 +49,4 @@ export class Login {
       },
     });
   }
-
-  fillDemo(email: string, password: string) {
-    this.form.setValue({ email, password });
-  }
 }
